@@ -2,3 +2,9 @@
 node_modules
 test-results
 solutions/
+
+# Playwright
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

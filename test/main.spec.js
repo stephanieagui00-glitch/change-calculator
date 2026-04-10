@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 const http = require('http');
 const nodeStatic = require('node-static');
 
-const PORT = 8888;
+const PORT = 8889;
 const url = `http://localhost:${PORT}/index.html`;
 
 let server;

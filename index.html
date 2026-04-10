@@ -1,14 +1,102 @@
-
 <!DOCTYPE html>
 <html>
-  <head>
+<head>
     <meta charset="utf-8">
     <title>Change Calculator</title>
-  </head>
-  <body>
-    <!-- Write your markup here -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Change Calculator</h1>
 
-    <!-- Don't forget to add your <script> tag here -->
+    <div class ="instructions">
+        <p>Welcome to the Change Calculator! This tool helps you determine how much change to give back to a customer after a sale. Simply enter the amount due and the amount received, and the calculator will break down the change into dollars and coins.</p>
+        <p>To use the calculator:</p>
+        <ol>
+            <li>Enter the total amount due for the sale in the "Amount Due" field.</li>
+            <li>Enter the amount the customer has given you in the "Amount Received" field.</li>
+            <li>Click the "Calculate Change" button to see the total change you need to give back, as well as the breakdown of dollars and coins.</li>
+        </ol>
+        <p>For example, if the amount due is $10.21 and the customer gives you $20.00, the calculator will show that you need to give back $9.79, which consists of 9 dollars, 3 quarters, 0 dimes, 0 nickels, and 4 pennies.</p>
+    </div>
 
-  </body>
+    <div class ="calculator">
+    <label for="amount-due">How much is due for the sale?</label>
+     <br><br>
+    <input type="number"  id="amount-due" name="amountDue" placeholder="e.g. 10.21" step="0.01">
+    <br><br>
+
+    <label for="amount-received">How much has the customer given you?</label>
+     <br><br>
+    <input type="number" id="amount-received" name="amountReceived" placeholder="e.g. 20.00" step="0.01">
+    <br><br>
+
+    <button id="calculate-change">Calculate Change</button>
+</div>
+<div class="results">
+    <h2>Change Result</h2>
+    <p id="total-change"></p>
+
+    <h3>Dollars</h3>
+    <p id="dollars-output"></p>
+</div>
+<div class="coinsOutput">
+    
+    <h4>Coins</h4>
+
+    <label for="quarters-output">Quarters</label>
+    <p id="quarters-output">0</p>
+    <label for="dimes-output">Dimes</label>  
+    <p id="dimes-output">0</p>
+    <label for="nickels-output">Nickels</label>
+    <p id="nickels-output">0</p>
+    <label for="pennies-output">Pennies </label>  
+    <p id="pennies-output">0</p>
+</div>
+
+<div class="conclusion">
+    <h5>Thank you for shopping with us!</h5>
+</div>
+
+    <script>
+        document.getElementById('calculate-change').addEventListener('click', function() {
+            // 1. Get values from inputs
+            const amountDue = parseFloat(document.getElementById('amount-due').value);
+            const amountReceived = parseFloat(document.getElementById('amount-received').value);
+
+            // 2. Calculate initial change
+            let change = amountReceived - amountDue;
+
+            // Display total change (e.g., $9.79)
+            document.getElementById('total-change').textContent = "$" + change.toFixed(2);
+
+            // 3. Separate Dollars from Coins
+            // For $9.79, dollars = 9
+            const dollars = Math.floor(change);
+            document.getElementById('dollars-output').textContent = dollars;
+
+            // 4. Calculate remaining Cents
+            // (9.79 - 9) = 0.79 -> 79 cents
+            let cents = Math.round((change - dollars) * 100);
+
+            // 5. Break down the 79 cents into coins
+            const quarters = Math.floor(cents / 25);
+            cents %= 25;
+
+            const dimes = Math.floor(cents / 10);
+            cents %= 10;
+
+            const nickels = Math.floor(cents / 5);
+            cents %= 5;
+
+            const pennies = cents;
+
+            // 6. Display coin counts
+            document.getElementById('quarters-output').textContent = quarters;
+            document.getElementById('dimes-output').textContent = dimes;
+            document.getElementById('nickels-output').textContent = nickels;
+            document.getElementById('pennies-output').textContent = pennies;
+        });
+    </script>
+    <script src="main.js"></script>
+</body>
 </html>
